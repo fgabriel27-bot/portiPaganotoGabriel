@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendário Escolar</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topo">
+
+    <div class="logo-area">
+        <img src="logo.png" alt="Logo">
+        <span>Colégio Paganoto</span>
+    </div>
+
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="contato.html">Contato</a>
+        <a href="professores.html">Professores</a>
+        <a href="calendario.html">Calendário</a>
+    </nav>
+
+</header>
+
+<section class="pagina">
+
+    <h1>Calendário Escolar</h1>
+
+    <!-- DATA AUTOMÁTICA -->
+
+    <div class="data-atual">
+
+        <h2>📅 Hoje é:</h2>
+
+        <p id="data"></p>
+
+    </div>
+
+    <!-- EVENTOS -->
+
+    <div class="cards">
+
+        <div class="card-calendario">
+            <h2>📚 Volta às aulas</h2>
+            <p>05 de Fevereiro</p>
+        </div>
+
+        <div class="card-calendario">
+            <h2>📝 Semana de provas</h2>
+            <p>10 a 15 de Maio</p>
+        </div>
+
+        <div class="card-calendario">
+            <h2>🎉 Festa Junina</h2>
+            <p>22 de Junho</p>
+        </div>
+
+        <div class="card-calendario">
+            <h2>🏖 Férias escolares</h2>
+            <p>01 a 20 de Julho</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SCRIPT -->
+
+<script>
+
+const data = new Date();
+
+const dia = data.getDate();
+const mes = data.getMonth() + 1;
+const ano = data.getFullYear();
+
+document.getElementById("data").innerHTML =
+dia + "/" + mes + "/" + ano;
+
+</script>
+
+</body>
+</html>
