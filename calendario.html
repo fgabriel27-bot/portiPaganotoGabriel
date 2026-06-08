@@ -1,88 +1,232 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calendário Escolar</title>
-
-    <link rel="stylesheet" href="style.css">
+    <title>Calendário Escolar 2026 - Colégio Paganoto</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500&display=swap');
+       
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f5f0e6;
+            color: #3c2f2f;
+        }
+        header {
+            background-color: #4a2c0b;
+            color: #f5e8c7;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+        }
+        .logo { display: flex; align-items: center; gap: 12px; }
+        .logo img { height: 75px; border-radius: 8px; }
+       
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+        nav a {
+            color: #f5e8c7;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        nav a:hover { color: #ffd700; }
+        .main-content {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 30px;
+            text-align: center;
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #4a2c0b;
+            margin-bottom: 10px;
+        }
+        .calendar-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(74, 44, 11, 0.15);
+            padding: 35px;
+            margin-top: 40px;
+        }
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+        .day-header {
+            background: #4a2c0b;
+            color: #f5e8c7;
+            padding: 10px;
+            font-weight: bold;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .calendar-day {
+            background: #fff;
+            border: 2px solid #e8d9c0;
+            border-radius: 10px;
+            padding: 8px;
+            min-height: 110px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        .calendar-day:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(74,44,11,0.2);
+        }
+        .day-number {
+            font-weight: 700;
+            color: #4a2c0b;
+            margin-bottom: 6px;
+        }
+        .event {
+            font-size: 0.78rem;
+            padding: 3px 6px;
+            margin: 3px 0;
+            border-radius: 5px;
+            line-height: 1.2;
+        }
+        .feriado { background: #e63939; color: white; }
+        .festa-junina { background: #e63939; color: white; font-weight: bold; }
+        .especial { background: #ffd700; color: #4a2c0b; font-weight: bold; }
+        .letivo { background: #a8d18f; color: #2c3e2a; }
+        .legend {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            font-size: 0.9rem;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+    </style>
 </head>
-
 <body>
-
-<header class="topo">
-
-    <div class="logo-area">
-        <img src="logo.png" alt="Logo">
-        <span>Colégio Paganoto</span>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <img src="img/paganoto - Copia.jpg" alt="Logo Colégio Paganoto">
+                <strong>Colégio Paganoto</strong>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                    <li><a href="professores.html">Professores</a></li>
+                    <li><a href="calendario.html" style="color:#ffd700;">Calendário</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <div class="main-content">
+        <h1>Calendário Escolar 2026</h1>
+       
+        <div class="calendar-container">
+            <div class="calendar-header">
+                <button onclick="prevMonth()" style="font-size:2.2rem;background:none;border:none;cursor:pointer;color:#4a2c0b;">←</button>
+                <h2 id="month-title" style="color:#4a2c0b; font-size:2.4rem;">Junho 2026</h2>
+                <button onclick="nextMonth()" style="font-size:2.2rem;background:none;border:none;cursor:pointer;color:#4a2c0b;">→</button>
+            </div>
+           
+            <div class="calendar-grid" id="calendar-grid"></div>
+        </div>
+        <div class="legend">
+            <div class="legend-item"><span class="event letivo" style="width:20px;height:20px;display:inline-block;"></span> Dia Letivo</div>
+            <div class="legend-item"><span class="event feriado" style="width:20px;height:20px;display:inline-block;"></span> Feriado</div>
+            <div class="legend-item"><span class="event festa-junina" style="width:20px;height:20px;display:inline-block;"></span> Festa Junina</div>
+            <div class="legend-item"><span class="event especial" style="width:20px;height:20px;display:inline-block;"></span> Evento Especial</div>
+        </div>
     </div>
 
-    <nav>
-        <a href="index.html">Início</a>
-        <a href="contato.html">Contato</a>
-        <a href="professores.html">Professores</a>
-        <a href="calendario.html">Calendário</a>
-    </nav>
+    <script>
+        let currentDate = new Date(2026, 5, 1); // Começa em Junho
+        const events = {
+            "2026-1-1": {text: "Ano Novo", class: "feriado"},
+            "2026-4-3": {text: "Sexta-feira Santa", class: "feriado"},
+            "2026-4-5": {text: "Páscoa", class: "feriado"},
+            "2026-5-1": {text: "Dia do Trabalho", class: "feriado"},
+            "2026-6-4": {text: "Corpus Christi", class: "feriado"},
+            "2026-6-11": {text: "🎉 Festa Junina", class: "festa-junina"},
+            "2026-9-7": {text: "Independência", class: "feriado"},
+            "2026-10-12": {text: "Nossa Sra. Aparecida", class: "feriado"},
+            "2026-11-2": {text: "Finados", class: "feriado"},
+            "2026-11-15": {text: "Proclamação da República", class: "feriado"},
+            "2026-11-20": {text: "Consciência Negra", class: "feriado"},
+            "2026-12-25": {text: "Natal", class: "feriado"}
+        };
 
-</header>
+        function renderCalendar() {
+            const grid = document.getElementById('calendar-grid');
+            const title = document.getElementById('month-title');
+            grid.innerHTML = '';
+            
+            const days = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+            days.forEach(day => {
+                const div = document.createElement('div');
+                div.className = 'day-header';
+                div.textContent = day;
+                grid.appendChild(div);
+            });
 
-<section class="pagina">
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            title.textContent = currentDate.toLocaleString('pt-BR', { month: 'long', year: 'numeric' }).replace(/^\w/, c => c.toUpperCase());
 
-    <h1>Calendário Escolar</h1>
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-    <!-- DATA AUTOMÁTICA -->
+            for (let i = 0; i < firstDay; i++) {
+                const empty = document.createElement('div');
+                empty.style.visibility = 'hidden';
+                grid.appendChild(empty);
+            }
 
-    <div class="data-atual">
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateKey = `${year}-${month+1}-${day}`;
+                const div = document.createElement('div');
+                div.className = 'calendar-day';
+                
+                const num = document.createElement('div');
+                num.className = 'day-number';
+                num.textContent = day;
+                div.appendChild(num);
 
-        <h2>📅 Hoje é:</h2>
+                if (events[dateKey]) {
+                    const ev = document.createElement('div');
+                    ev.className = `event ${events[dateKey].class}`;
+                    ev.textContent = events[dateKey].text;
+                    div.appendChild(ev);
+                }
+                grid.appendChild(div);
+            }
+        }
 
-        <p id="data"></p>
-
-    </div>
-
-    <!-- EVENTOS -->
-
-    <div class="cards">
-
-        <div class="card-calendario">
-            <h2>📚 Volta às aulas</h2>
-            <p>05 de Fevereiro</p>
-        </div>
-
-        <div class="card-calendario">
-            <h2>📝 Semana de provas</h2>
-            <p>10 a 15 de Maio</p>
-        </div>
-
-        <div class="card-calendario">
-            <h2>🎉 Festa Junina</h2>
-            <p>22 de Junho</p>
-        </div>
-
-        <div class="card-calendario">
-            <h2>🏖 Férias escolares</h2>
-            <p>01 a 20 de Julho</p>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- SCRIPT -->
-
-<script>
-
-const data = new Date();
-
-const dia = data.getDate();
-const mes = data.getMonth() + 1;
-const ano = data.getFullYear();
-
-document.getElementById("data").innerHTML =
-dia + "/" + mes + "/" + ano;
-
-</script>
-
+        function prevMonth() { currentDate.setMonth(currentDate.getMonth() - 1); renderCalendar(); }
+        function nextMonth() { currentDate.setMonth(currentDate.getMonth() + 1); renderCalendar(); }
+        window.onload = renderCalendar;
+    </script>
 </body>
 </html>
